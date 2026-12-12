@@ -58,7 +58,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-top: 108px;
+      padding-top: 106px;
       overflow-x: hidden;
     }
 
@@ -67,7 +67,7 @@
       text-decoration: none;
     }
 
-    /* FIXED HEADER & UTILITY BAR (EXACT TTT ENTERPRISES MATCH) */
+    /* FIXED HEADER & UTILITY BAR */
     .fixed-header-container {
       position: fixed;
       top: 0;
@@ -82,8 +82,8 @@
     .utility-bar {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 0.4rem 1.5rem;
-      font-size: 0.8rem;
+      padding: 0.4rem 1.25rem;
+      font-size: 0.78rem;
     }
 
     .utility-container {
@@ -92,7 +92,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .status-badge {
@@ -101,9 +101,10 @@
       gap: 8px;
       color: #38bdf8;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -112,13 +113,14 @@
       background-color: #10b981;
       border-radius: 50%;
       box-shadow: 0 0 8px #10b981;
+      flex-shrink: 0;
     }
 
     .utility-links {
       display: flex;
-      gap: 1.15rem;
+      gap: 1rem;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .utility-link {
@@ -128,6 +130,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .utility-link:hover {
@@ -139,7 +142,7 @@
     }
 
     .navbar {
-      padding: 0.75rem 1.5rem;
+      padding: 0.65rem 1.25rem;
     }
 
     .nav-container {
@@ -154,38 +157,31 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--primary-light);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .brand img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.35rem;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
       color: var(--primary);
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1024px) {
       .nav-links {
         display: none;
       }
@@ -195,15 +191,16 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-cta {
       background: var(--primary);
       color: #ffffff;
-      padding: 0.65rem 1.3rem;
+      padding: 0.6rem 1.2rem;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: background 0.15s ease, transform 0.1s ease;
       white-space: nowrap;
       display: inline-flex;
@@ -223,10 +220,10 @@
       background: #f8fafc;
       color: var(--primary);
       border: 1px solid var(--border);
-      padding: 0.65rem 1.15rem;
+      padding: 0.6rem 1.1rem;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: background 0.15s ease;
       white-space: nowrap;
       display: inline-flex;
@@ -240,7 +237,7 @@
       background: #e2e8f0;
     }
 
-    /* HERO SECTION (TTT ENTERPRISES NAVY GRADIENT + SPLIT CARD) */
+    /* HERO SECTION */
     .hero {
       background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
       color: #ffffff;
@@ -348,6 +345,7 @@
       background: rgba(15, 23, 42, 0.55);
     }
 
+    /* CLEAN HERO QUICK-SPECS CARD (NO DUPLICATE LOGO) */
     .hero-device-card {
       background: #ffffff;
       color: var(--text);
@@ -357,15 +355,25 @@
       text-align: left;
     }
 
-    .hero-logo-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 1.25rem;
+    .hero-card-header {
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .hero-card-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
     }
 
     .device-row {
@@ -379,7 +387,7 @@
       margin-bottom: 0.65rem;
     }
 
-    .device-row:last-child {
+    .device-row:last-of-type {
       margin-bottom: 0;
     }
 
@@ -405,6 +413,21 @@
     .device-sub {
       font-size: 0.79rem;
       color: var(--muted);
+    }
+
+    .hero-card-footer {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-card-footer strong {
+      color: var(--primary);
     }
 
     /* PROOF METRICS BANNER */
@@ -739,12 +762,42 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 820px) {
+      .utility-links .hide-tablet {
+        display: none;
+      }
+    }
+
     @media (max-width: 768px) {
       body {
-        padding-top: 124px;
+        padding-top: 96px;
       }
 
-      .utility-links .hide-mobile,
+      .utility-bar {
+        padding: 0.35rem 0.75rem;
+      }
+
+      .status-badge {
+        font-size: 0.68rem;
+      }
+
+      .utility-links {
+        gap: 0.65rem;
+        font-size: 0.72rem;
+      }
+
+      .utility-links .hide-mobile {
+        display: none;
+      }
+
+      .navbar {
+        padding: 0.55rem 0.75rem;
+      }
+
+      .brand img {
+        height: 36px;
+      }
+
       .btn-outline-dark {
         display: none;
       }
@@ -776,34 +829,26 @@
     <div class="utility-bar">
       <div class="utility-container">
         <div class="status-badge">
-          <span class="status-dot"></span> TTT Talk &bull; Cloud Voice Division
+          <span class="status-dot"></span> Cloud Voice Division
         </div>
         <div class="utility-links">
           <a href="https://ttt-enterprises-llc.com" class="utility-link highlight">&larr; TTT Enterprises Home</a>
-          <a href="tel:+16788272832" class="utility-link">
+          <a href="tel:+16788272832" class="utility-link hide-mobile">
             <span>&#128222;</span> +1 (678) 827-2832
           </a>
-          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Help Desk &rarr;</a>
-          <a href="https://ttt-enterprises-llc.com/security" class="utility-link hide-mobile">PC &amp; ID Security &rarr;</a>
-          <a href="https://ttt-enterprises-llc.com/ttt-pages" class="utility-link hide-mobile">TTT Pages &rarr;</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link hide-tablet">Help Desk &rarr;</a>
+          <a href="https://ttt-enterprises-llc.com/security" class="utility-link hide-tablet">PC &amp; ID Security &rarr;</a>
+          <a href="https://ttt-enterprises-llc.com/ttt-pages" class="utility-link hide-tablet">TTT Pages &rarr;</a>
           <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
       </div>
     </div>
 
-    <!-- MAIN NAVBAR -->
+    <!-- MAIN NAVBAR (SINGLE LOGO INSTANCE) -->
     <nav class="navbar">
       <div class="nav-container">
-        <a href="#" class="brand">
-          <img
-            src="./TTTTalkColorLogo2.png"
-            alt="TTT Talk Logo"
-            style="height: 46px; width: auto; object-fit: contain;"
-          />
-          <div>
-            <div class="brand-title">TTT TALK</div>
-            <div class="brand-sub">By TTT Enterprises LLC</div>
-          </div>
+        <a href="#" class="brand" title="TTT Talk — Powered by TTT Enterprises LLC">
+          <img src="./TTTTalkColorLogo2.png" alt="TTT Talk Powered by TTT Enterprises LLC" />
         </a>
 
         <div class="nav-links">
@@ -819,7 +864,7 @@
             Client Login &rarr;
           </a>
           <a href="https://ttt-enterprises-llc.com/estimate#voice-services" class="btn-cta">
-            Build Instant Estimate &rarr;
+            Instant Estimate &rarr;
           </a>
         </div>
       </div>
@@ -830,7 +875,7 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <div class="hero-badge">100% Cloud-Based Business Phone System</div>
+        <div class="hero-badge">Cloud-Based Business Phone System</div>
         <h1>Enterprise Voice, Zero Onsite Hardware Needed</h1>
         <p>Seamlessly connect your office, home office, and remote workers using computer apps, mobile devices, or standard VoIP desk phones—all you need is a reliable internet connection.</p>
         <div class="hero-buttons">
@@ -843,10 +888,11 @@
         </div>
       </div>
 
-      <!-- RIGHT DEVICE OVERVIEW CARD -->
+      <!-- RIGHT UNIFIED VOICE SPECS CARD (NO DUPLICATE LOGO) -->
       <div class="hero-device-card">
-        <div class="hero-logo-box">
-          <img src="./TTTTalkColorLogo2.png" alt="TTT Talk Unified Communications" style="height: 68px; width: auto; object-fit: contain;" />
+        <div class="hero-card-header">
+          <div class="hero-card-kicker">Unified Business Voice</div>
+          <div class="hero-card-title">Connect From Any Device or Location</div>
         </div>
 
         <div class="device-row">
@@ -872,6 +918,11 @@
             <div class="device-sub">Compatible with Yealink, Polycom, Cisco &amp; more</div>
           </div>
         </div>
+
+        <div class="hero-card-footer">
+          <span>Unlimited US/Canada Calling</span>
+          <strong>From $12.50/ext/mo</strong>
+        </div>
       </div>
     </div>
   </section>
@@ -885,7 +936,7 @@
       </div>
       <div class="proof-item">
         <h4>Zero Onsite PBX</h4>
-        <p>100% Cloud-Hosted Infrastructure</p>
+        <p>Cloud-Hosted Voice Infrastructure</p>
       </div>
       <div class="proof-item">
         <h4>SMS &amp; MMS Ready</h4>
@@ -1054,7 +1105,7 @@
           No Specialized Equipment. Just Connect &amp; Talk.
         </h2>
         <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 1.5rem;">
-          Eliminate heavy phone closets and expensive onsite maintenance contracts. TTT Talk is hosted in the cloud so your team stays connected anywhere.
+          Avoid heavy phone closets and expensive onsite maintenance contracts. TTT Talk is hosted in the cloud so your team stays connected anywhere.
         </p>
 
         <div class="cloud-point">
@@ -1088,7 +1139,7 @@
         <ul>
           <li>Fast line provisioning with zero onsite PBX hardware</li>
           <li>Scales cleanly from 2 to 2,000+ extensions</li>
-          <li>Fully configured and supported by TTT Enterprises LLC</li>
+          <li>Configured and supported by TTT Enterprises LLC</li>
         </ul>
       </div>
     </div>
@@ -1120,7 +1171,7 @@
       <div class="card">
         <div>
           <div class="card-top"><h3>Voicemail-to-Email</h3></div>
-          <p>Never miss an inquiry. Voicemails are delivered with audio attachments and text transcriptions directly to your inbox.</p>
+          <p>Voicemails are delivered with audio attachments and text transcriptions directly to your inbox so inquiries aren't missed.</p>
         </div>
       </div>
 
@@ -1152,7 +1203,7 @@
         <h3>Auto-Attendant Greeting Demo</h3>
         <span class="portal-pill">Audio Preview</span>
       </div>
-      <p style="color: var(--muted); font-size: 0.92rem;">Press play below to hear a sample of the professional studio voice greeting TTT Talk can configure for your main business line:</p>
+      <p style="color: var(--muted); font-size: 0.92rem;">Press play below to hear a sample of the studio voice greeting TTT Talk can configure for your main business line:</p>
       <div class="audio-embed-wrap">
         <iframe class="murf-embed" style="width: 100%; border: none;" height="102" src="https://murf.ai/embeds/index.html?embedId=msxucqwg" allowfullscreen title="Murf Auto-Attendant Audio Demo"></iframe>
         <script src="https://murf.ai/embeds/widget.js"></script>
