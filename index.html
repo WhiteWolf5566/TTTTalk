@@ -1,511 +1,1248 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTT Talk | Cloud VoIP & Unified Communications</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            blue: '#0284c7',
-                            dark: '#0f172a',
-                            cyan: '#06b6d4',
-                            accent: '#38bdf8'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CJG1QW8JLT');
+  </script>
+
+  <title>TTT Talk | Cloud Business VoIP &amp; Unified Communications — TTT Enterprises LLC</title>
+  <meta name="description" content="TTT Talk cloud business VoIP by TTT Enterprises LLC. Desktop and mobile softphones, VoIP desk phones, SMS/MMS, auto-attendants, and call recording with zero onsite PBX hardware." />
+  <meta name="author" content="TTT Enterprises LLC" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttttalk.com/" />
+  <meta property="og:title" content="TTT Talk | Cloud Business VoIP &amp; Unified Communications" />
+  <meta property="og:description" content="Enterprise cloud voice, desktop &amp; mobile softphones, SMS/MMS, and call recording—operated by TTT Enterprises LLC." />
+  <meta property="og:image" content="TTTTalkColorLogo2.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 108px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* FIXED HEADER & UTILITY BAR (EXACT TTT ENTERPRISES MATCH) */
+    .fixed-header-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .utility-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.4rem 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    .utility-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .utility-links {
+      display: flex;
+      gap: 1.15rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .utility-link {
+      color: #cbd5e1;
+      font-weight: 600;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .utility-link:hover {
+      color: #ffffff;
+    }
+
+    .utility-link.highlight {
+      color: #38bdf8;
+    }
+
+    .navbar {
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--primary-light);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-cta {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-cta:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-dark {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-outline-dark:hover {
+      background: #e2e8f0;
+    }
+
+    /* HERO SECTION (TTT ENTERPRISES NAVY GRADIENT + SPLIT CARD) */
+    .hero {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      padding: 4.25rem 1.5rem 4rem;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.35rem 1rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      max-width: 640px;
+      margin-bottom: 1.85rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-buttons {
+        justify-content: center;
+      }
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-hero-outline {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-hero-outline:hover {
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .hero-device-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.25);
+      text-align: left;
+    }
+
+    .hero-logo-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .device-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.75rem 0.95rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 0.65rem;
+    }
+
+    .device-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .device-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .device-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .device-sub {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    /* PROOF METRICS BANNER */
+    .proof-section {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .proof-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .proof-item h4 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .proof-item p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    /* CONTAINERS & HEADINGS */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 3.75rem;
+      padding: 0 1.5rem;
+      scroll-margin-top: 125px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 840px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+
+    .card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 20px rgba(26, 54, 93, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .portal-pill {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn-cta,
+    .card-actions .btn-outline-dark {
+      width: 100%;
+    }
+
+    /* WHY CLOUD SPLIT BANNER */
+    .cloud-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 2.25rem;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (max-width: 880px) {
+      .cloud-box {
+        grid-template-columns: 1fr;
+        padding: 1.85rem 1.5rem;
+      }
+    }
+
+    .cloud-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1.15rem;
+    }
+
+    .cloud-point:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: var(--accent);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cloud-callout {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .cloud-callout h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .cloud-callout p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cloud-callout ul {
+      list-style: none;
+      font-size: 0.89rem;
+    }
+
+    .cloud-callout li {
+      padding: 5px 0 5px 22px;
+      position: relative;
+      color: #f8fafc;
+    }
+
+    .cloud-callout li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #5eead4;
+      font-weight: 800;
+    }
+
+    /* AUDIO DEMO BOX */
+    .audio-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-top: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .audio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .audio-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .audio-embed-wrap {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    /* PRICING CARDS */
+    .price-figure {
+      margin: 0.75rem 0 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .price-amount {
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .price-unit {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.75rem 2rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(26, 54, 93, 0.18);
+    }
+
+    .cta-banner h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .cta-banner p {
+      color: #e2e8f0;
+      max-width: 660px;
+      margin: 0 auto 1.75rem;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 124px;
+      }
+
+      .utility-links .hide-mobile,
+      .btn-outline-dark {
+        display: none;
+      }
+
+      .btn-cta {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.78rem;
+      }
+
+      .hero {
+        padding: 3rem 1rem 2.5rem;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body>
 
-    <!-- Navigation Header -->
-    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Logo -->
-            <a href="#" class="flex items-center">
-                <img src="./TTTTalkLogoBW.png" alt="TTT Talk Logo" class="h-12 w-auto object-contain">
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <a href="#why-cloud" class="hover:text-cyan-400 transition-colors">Why TTT Talk</a>
-                <a href="#features" class="hover:text-cyan-400 transition-colors">Features</a>
-                <a href="#client-hub" class="hover:text-cyan-400 transition-colors">App Downloads</a>
-                <a href="#support-hub" class="hover:text-cyan-400 transition-colors">Support & Billing</a>
-                <a href="#contact" class="hover:text-cyan-400 transition-colors">Get Started</a>
-            </nav>
-
-            <!-- Client Portal Dropdown / Quick Links -->
-            <div class="hidden md:flex items-center space-x-4">
-                <div class="relative group">
-                    <button class="bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center space-x-2 transition-all">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>Client Portals</span>
-                        <i class="fa-solid fa-chevron-down text-xs ml-1"></i>
-                    </button>
-                    <!-- Fixed Dropdown Menu (pt-2 wrapper bridges hover gap) -->
-                    <div class="absolute right-0 top-full pt-2 w-56 hidden group-hover:block transition-all z-50">
-                        <div class="bg-slate-800 border border-slate-700 rounded-xl shadow-2xl py-2">
-                            <a href="https://portal1-md1.tksip.com/login.php?state=login&lang=GBR&id=1" target="_blank" class="block px-4 py-2.5 text-sm text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors">
-                                <i class="fa-solid fa-bolt mr-2 text-cyan-400"></i> New Customer Portal
-                            </a>
-                            <a href="http://portal.ttt-enterprises-llc.com/portal/0.io?a=RnFnZTQ2OWo2NWtmWGZoR3dzWDFHQlZrK3ZjTCs3d25XWXV4NWF6MS9pbmVlWjdCZmpsNTFXcytFSkIyRkJsaA%3D%3D" target="_blank" class="block px-4 py-2.5 text-sm text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition-colors border-t border-slate-700/50">
-                                <i class="fa-solid fa-clock-rotate-left mr-2"></i> Legacy Customer Portal
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <a href="#contact" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-5 py-2.5 rounded-lg text-sm shadow-md shadow-cyan-500/20 transition-all">
-                    Request Quote
-                </a>
-            </div>
+  <!-- FIXED HEADER CONTAINER -->
+  <div class="fixed-header-container">
+    <!-- UTILITY BAR -->
+    <div class="utility-bar">
+      <div class="utility-container">
+        <div class="status-badge">
+          <span class="status-dot"></span> TTT Talk &bull; Cloud Voice Division
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="relative bg-slate-900 text-white pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden border-b border-slate-800">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/20 via-slate-900 to-slate-900"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-solid fa-cloud"></i>
-                        <span>100% Cloud-Based Business Phone System</span>
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                        Enterprise Voice, <br class="hidden sm:inline"/>
-                        <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Zero Onsite Hardware Needed.</span>
-                    </h1>
-                    <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                        Seamlessly connect your office, home office, and global remote workers. Connect using computer apps, mobile devices, or standard VoIP desk phones—all you need is a reliable internet connection.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
-                        <a href="#contact" class="w-full sm:w-auto bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-8 py-4 rounded-xl text-base shadow-lg shadow-cyan-500/25 transition-all text-center">
-                            Get Your Custom Quote
-                        </a>
-                        <a href="#client-hub" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold px-8 py-4 rounded-xl text-base transition-all text-center flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-download text-cyan-400"></i>
-                            <span>Download Apps</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Hero Graphic Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-2xl backdrop-blur relative">
-                        <div class="bg-white p-6 rounded-xl mb-6 shadow-md flex justify-center items-center">
-                            <img src="./TTTTalkColorLogo2.png" alt="TTT Talk Color Logo" class="h-20 w-auto object-contain">
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center p-3.5 bg-slate-900/60 rounded-xl border border-slate-700/50">
-                                <i class="fa-solid fa-laptop text-cyan-400 text-xl w-10 text-center"></i>
-                                <div class="ml-3">
-                                    <div class="text-sm font-semibold text-slate-100">Desktop Softphone App</div>
-                                    <div class="text-xs text-slate-400">Windows & macOS Compatible</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center p-3.5 bg-slate-900/60 rounded-xl border border-slate-700/50">
-                                <i class="fa-solid fa-mobile-screen-button text-cyan-400 text-xl w-10 text-center"></i>
-                                <div class="ml-3">
-                                    <div class="text-sm font-semibold text-slate-100">Mobile Softphone App</div>
-                                    <div class="text-xs text-slate-400">iOS & Android Business Calling</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center p-3.5 bg-slate-900/60 rounded-xl border border-slate-700/50">
-                                <i class="fa-solid fa-phone text-cyan-400 text-xl w-10 text-center"></i>
-                                <div class="ml-3">
-                                    <div class="text-sm font-semibold text-slate-100">VoIP Desk Phones</div>
-                                    <div class="text-xs text-slate-400">Yealink, Polycom, Cisco & More</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="utility-links">
+          <a href="https://ttt-enterprises-llc.com" class="utility-link highlight">&larr; TTT Enterprises Home</a>
+          <a href="tel:+16788272832" class="utility-link">
+            <span>&#128222;</span> +1 (678) 827-2832
+          </a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Help Desk &rarr;</a>
+          <a href="https://ttt-enterprises-llc.com/security" class="utility-link hide-mobile">PC &amp; ID Security &rarr;</a>
+          <a href="https://ttt-enterprises-llc.com/ttt-pages" class="utility-link hide-mobile">TTT Pages &rarr;</a>
+          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- Client Access Center (Apps & Portals) -->
-    <section id="client-hub" class="py-16 bg-slate-100 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-2">Existing Clients</h2>
-                <h3 class="text-3xl font-extrabold text-slate-900">Client Access & Downloads</h3>
-                <p class="text-slate-600 mt-2">Access your portal dashboards or download softphone applications for your devices.</p>
-            </div>
+    <!-- MAIN NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="brand">
+          <img
+            src="./TTTTalkColorLogo2.png"
+            alt="TTT Talk Logo"
+            style="height: 46px; width: auto; object-fit: contain;"
+          />
+          <div>
+            <div class="brand-title">TTT TALK</div>
+            <div class="brand-sub">By TTT Enterprises LLC</div>
+          </div>
+        </a>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Downloads Card -->
-                <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-cyan-50 rounded-xl flex items-center justify-center text-cyan-600 text-2xl mb-6">
-                            <i class="fa-solid fa-circle-down"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">TTT Talk Softphones</h4>
-                        <p class="text-slate-600 text-sm mb-6">Download official desktop and mobile applications to start calling from your laptop or phone.</p>
-                    </div>
-                    <a href="https://ioconnect.iotran.com/download-applications" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-center font-semibold py-3 px-4 rounded-xl text-sm transition-colors block">
-                        Download Applications <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- New Portal Card -->
-                <div class="bg-white rounded-2xl p-8 border border-cyan-200 ring-2 ring-cyan-500/20 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center text-slate-950 text-2xl mb-6">
-                            <i class="fa-solid fa-gauge-high"></i>
-                        </div>
-                        <span class="inline-block bg-cyan-100 text-cyan-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase mb-2">Primary Access</span>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">New Customer Portal</h4>
-                        <p class="text-slate-600 text-sm mb-6">Manage extensions, call queues, visual voicemail, auto-attendants, and billing settings.</p>
-                    </div>
-                    <a href="https://portal1-md1.tksip.com/login.php?state=login&lang=GBR&id=1" target="_blank" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-center font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition-colors block">
-                        Login to Portal <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Legacy Portal Card -->
-                <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 text-2xl mb-6">
-                            <i class="fa-solid fa-box-archive"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Legacy Portal</h4>
-                        <p class="text-slate-600 text-sm mb-6">Access point for clients holding legacy PBX configurations and existing system profiles.</p>
-                    </div>
-                    <a href="http://portal.ttt-enterprises-llc.com/portal/0.io?a=RnFnZTQ2OWo2NWtmWGZoR3dzWDFHQlZrK3ZjTCs3d25XWXV4NWF6MS9pbmVlWjdCZmpsNTFXcytFSkIyRkJsaA%3D%3D" target="_blank" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-center font-semibold py-3 px-4 rounded-xl text-sm transition-colors block">
-                        Legacy Login <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                    </a>
-                </div>
-            </div>
+        <div class="nav-links">
+          <a href="#client-hub">Portals &amp; Apps</a>
+          <a href="#support-hub">Support &amp; Billing</a>
+          <a href="#why-cloud">Why Cloud</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
         </div>
-    </section>
 
-    <!-- Support & Billing Hub Section -->
-    <section id="support-hub" class="py-20 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-2">We're Here To Help</h2>
-                <h3 class="text-3xl font-extrabold text-slate-900">Client Support & Account Services</h3>
-                <p class="text-slate-600 mt-2">Get quick assistance via direct phone, SMS, Microsoft Teams, ticket portal, or manage billing.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Call Support (Bot Protected) -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                            <i class="fa-solid fa-phone-volume"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Phone Support</h4>
-                        <p class="text-slate-600 text-sm mb-6">Speak directly with a TTT Enterprises LLC technician for immediate telephony assistance.</p>
-                    </div>
-                    <button onclick="handleSecurePhone('call')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>Call Support Desk</span>
-                    </button>
-                </div>
-
-                <!-- SMS Support (Bot Protected) -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                            <i class="fa-solid fa-comment-sms"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">SMS Text Support</h4>
-                        <p class="text-slate-600 text-sm mb-6">Text our team directly from your mobile device for quick status updates or inquiries.</p>
-                    </div>
-                    <button onclick="handleSecurePhone('sms')" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Send SMS Message</span>
-                    </button>
-                </div>
-
-                <!-- Microsoft Teams Chat -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                            <i class="fa-brands fa-microsoft"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Teams Direct Chat</h4>
-                        <p class="text-slate-600 text-sm mb-6">Connect instantly with our engineering team via your Microsoft Teams application.</p>
-                    </div>
-                    <a href="https://teams.microsoft.com/l/chat/0/0?users=TTTEnterprisesLLC@tttenterprisesllc.onmicrosoft.com" target="_blank" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors text-center block">
-                        Start Teams Chat <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Support Ticket Desk -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                            <i class="fa-solid fa-headset"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Support Desk Portal</h4>
-                        <p class="text-slate-600 text-sm mb-6">Submit new tickets, check existing issue status, or view technical documentation.</p>
-                    </div>
-                    <a href="https://support.ttthelpdesk.com/" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors text-center block">
-                        Open Help Desk <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Billing Portal -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 flex flex-col justify-between md:col-span-2 lg:col-span-2">
-                    <div>
-                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                            <i class="fa-solid fa-file-invoice-dollar"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-900 mb-2">Billing & Account Management</h4>
-                        <p class="text-slate-600 text-sm mb-6">Access your invoices, update payment methods, and review active service contracts through the secure TTT Enterprises LLC billing dashboard.</p>
-                    </div>
-                    <a href="https://billing.ttt-enterprises-llc.com/" target="_blank" class="w-full sm:w-auto inline-block bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-8 rounded-xl text-sm transition-colors text-center">
-                        Access Billing Portal <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                    </a>
-                </div>
-
-            </div>
+        <div class="nav-actions">
+          <a href="https://portal1-md1.tksip.com/login.php?state=login&lang=GBR&id=1" target="_blank" rel="noopener" class="btn-outline-dark">
+            Client Login &rarr;
+          </a>
+          <a href="https://ttt-enterprises-llc.com/estimate#voice-services" class="btn-cta">
+            Build Instant Estimate &rarr;
+          </a>
         </div>
-    </section>
+      </div>
+    </nav>
+  </div>
 
-    <!-- Why Cloud / Zero Hardware -->
-    <section id="why-cloud" class="py-20 bg-slate-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-2">Freedom From Box Hardware</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6">
-                        No Specialized Equipment. <br/>
-                        Just Connect & Talk.
-                    </h3>
-                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
-                        Forget heavy phone closets and costly maintenance contracts. TTT Talk is completely hosted in the cloud, giving your business maximum flexibility across all work environments.
-                    </p>
-
-                    <div class="space-y-6">
-                        <div class="flex items-start">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center mt-1 font-bold">
-                                <i class="fa-solid fa-building-user"></i>
-                            </div>
-                            <div class="ml-4">
-                                <h4 class="text-lg font-bold text-slate-900">Office, Home Office & Remote Teams</h4>
-                                <p class="text-slate-600 text-sm mt-1">Keep employees connected regardless of location. Route calls to home offices, mobile devices, or overseas staff instantaneously.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center mt-1 font-bold">
-                                <i class="fa-solid fa-earth-americas"></i>
-                            </div>
-                            <div class="ml-4">
-                                <h4 class="text-lg font-bold text-slate-900">US & Non-US Workforce Ready</h4>
-                                <p class="text-slate-600 text-sm mt-1">Hire talent anywhere in the world. As long as they have reliable internet access, they are connected to your corporate extensions.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center mt-1 font-bold">
-                                <i class="fa-solid fa-microchip"></i>
-                            </div>
-                            <div class="ml-4">
-                                <h4 class="text-lg font-bold text-slate-900">Use Existing IP Desk Phones</h4>
-                                <p class="text-slate-600 text-sm mt-1">Prefer physical desk phones? TTT Talk integrates easily with most major industry VoIP handset brands.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Callout Box -->
-                <div class="bg-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
-                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl"></div>
-                    <h4 class="text-2xl font-bold mb-4">All You Need is Internet</h4>
-                    <p class="text-slate-300 text-sm mb-6 leading-relaxed">
-                        Whether you are operating on fiber, cable, Wi-Fi, or cellular networks, TTT Talk delivers high-definition crystal-clear audio with automatic failover support.
-                    </p>
-                    <ul class="space-y-3 text-sm text-slate-200">
-                        <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i> Instant line deployment with zero setup delays</li>
-                        <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i> Scalable from 2 to 2,000+ extensions effortlessly</li>
-                        <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i> Managed fully by TTT Enterprises LLC tech support</li>
-                    </ul>
-                </div>
-            </div>
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">100% Cloud-Based Business Phone System</div>
+        <h1>Enterprise Voice, Zero Onsite Hardware Needed</h1>
+        <p>Seamlessly connect your office, home office, and remote workers using computer apps, mobile devices, or standard VoIP desk phones—all you need is a reliable internet connection.</p>
+        <div class="hero-buttons">
+          <a href="https://ttt-enterprises-llc.com/estimate#voice-services" class="btn-white">
+            Build Instant Voice Estimate &rarr;
+          </a>
+          <a href="#client-hub" class="btn-hero-outline">
+            Portals &amp; App Downloads &rarr;
+          </a>
         </div>
-    </section>
+      </div>
 
-    <!-- Core Telecom Features -->
-    <section id="features" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold text-cyan-600 uppercase tracking-widest mb-2">Powered By Talking Platforms / Iotran Engine</h2>
-                <h3 class="text-3xl font-extrabold text-slate-900">Enterprise Features Built For Business Growth</h3>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-sitemap text-3xl text-cyan-600 mb-4"></i>
-                    <h4 class="text-xl font-bold text-slate-900 mb-2">Auto-Attendants & IVR</h4>
-                    <p class="text-slate-600 text-sm">Professional automated receptionist greeting callers and routing calls to specific departments or staff.</p>
-                </div>
-                <!-- Feature 2 -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-comment-dots text-3xl text-cyan-600 mb-4"></i>
-                    <h4 class="text-xl font-bold text-slate-900 mb-2">SMS & MMS Business Texting</h4>
-                    <p class="text-slate-600 text-sm">Send and receive text messages using your primary business phone numbers straight from your apps.</p>
-                </div>
-                <!-- Feature 3 -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-envelope-open-text text-3xl text-cyan-600 mb-4"></i>
-                    <h4 class="text-xl font-bold text-slate-900 mb-2">Voicemail-to-Email</h4>
-                    <p class="text-slate-600 text-sm">Never miss a message. Voicemails are audio-attached and text-transcribed straight to your inbox.</p>
-                </div>
-                <!-- Feature 4 -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-people-group text-3xl text-cyan-600 mb-4"></i>
-                    <h4 class="text-xl font-bold text-slate-900 mb-2">Custom Call Queues</h4>
-                    <p class="text-slate-600 text-sm">Manage high call volumes efficiently with queue music, estimated wait times, and round-robin distribution.</p>
-                </div>
-                <!-- Feature 5 -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-plug text-3xl text-cyan-600 mb-4"></i>
-                    <h4 class="text-xl font-bold text-slate-900 mb-2">CRM Integrations</h4>
-                    <p class="text-slate-600 text-sm">Click-to-dial functionality and automatic call logging synced directly with popular business CRMs.</p>
-                </div>
-                <!-- Feature 6 -->
-                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-shield-halved text-3xl text-cyan-600 mb-4"></i>
-                    <h4 class="text-xl font-bold text-slate-900 mb-2">Redundant HD Voice</h4>
-                    <p class="text-slate-600 text-sm">Geographically dispersed data centers guarantee high availability and crystal-clear sound quality.</p>
-                </div>
-            </div>
-
-            <!-- Interactive Auto-Attendant Murf Demo Section -->
-            <div class="mt-16 max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 text-white shadow-xl">
-                <div class="flex items-center space-x-4 mb-6">
-                    <div class="w-12 h-12 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
-                        <i class="fa-solid fa-circle-play"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center space-x-2">
-                            <span class="bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Audio Preview</span>
-                            <h4 class="text-lg font-bold">Auto-Attendant Greeting Demo</h4>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-0.5">Press play below to hear a sample of the professional HD voice greeting TTT Talk can build for your callers.</p>
-                    </div>
-                </div>
-                
-                <!-- Responsive Murf Player Container -->
-                <div class="w-full overflow-hidden rounded-xl bg-slate-800/50 p-2 flex justify-center">
-                    <iframe class="murf-embed w-full max-w-full" height="102" src="https://murf.ai/embeds/index.html?embedId=msxucqwg" allowfullscreen title="Murf Embed Player" style="border: none;"></iframe>
-                    <script src="https://murf.ai/embeds/widget.js"></script>
-                </div>
-            </div>
-
+      <!-- RIGHT DEVICE OVERVIEW CARD -->
+      <div class="hero-device-card">
+        <div class="hero-logo-box">
+          <img src="./TTTTalkColorLogo2.png" alt="TTT Talk Unified Communications" style="height: 68px; width: auto; object-fit: contain;" />
         </div>
-    </section>
 
-    <!-- Contact & Quote Form Section -->
-    <section id="contact" class="py-20 bg-slate-900 text-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-2">Upgrade Your Phone System</h2>
-                <h3 class="text-3xl font-extrabold">Request a Quote or Consultation</h3>
-                <p class="text-slate-400 text-sm mt-2">Let TTT Enterprises LLC tailor a voice package suited to your exact business size.</p>
-            </div>
-
-            <!-- Live Web3Forms Integration -->
-            <form action="https://api.web3forms.com/submit" method="POST" class="bg-slate-800 border border-slate-700 p-8 sm:p-10 rounded-2xl space-y-6">
-                
-                <input type="hidden" name="access_key" value="c1661a7e-b353-40cb-89b4-348fe8d821c1">
-                <input type="hidden" name="subject" value="New TTT Talk VoIP Lead">
-                <input type="hidden" name="from_name" value="TTT Talk Website">
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Full Name *</label>
-                        <input type="text" name="name" required placeholder="John Doe" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-500 transition-colors">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Company Name *</label>
-                        <input type="text" name="company" required placeholder="Acme Inc." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-500 transition-colors">
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email Address *</label>
-                        <input type="email" name="email" required placeholder="john@company.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-500 transition-colors">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Phone Number *</label>
-                        <input type="tel" name="phone" required placeholder="(555) 000-0000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-500 transition-colors">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Estimated Users / Extensions *</label>
-                    <select name="users" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-500 transition-colors">
-                        <option value="" disabled selected>Select estimated user count...</option>
-                        <option value="1 - 5 Users">1 - 5 Users</option>
-                        <option value="6 - 20 Users">6 - 20 Users</option>
-                        <option value="21 - 50 Users">21 - 50 Users</option>
-                        <option value="50+ Users">50+ Users</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">How can we help your business? *</label>
-                    <textarea name="message" required rows="4" placeholder="Tell us about your current phone setup or specific features you need..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
-                </div>
-
-                <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-4 rounded-xl text-base shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
-                    Submit Request
-                </button>
-            </form>
+        <div class="device-row">
+          <div class="device-icon">&#128187;</div>
+          <div>
+            <div class="device-title">Desktop Softphone App</div>
+            <div class="device-sub">Windows &amp; macOS business calling, SMS &amp; chat</div>
+          </div>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800 py-8 text-slate-400 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center space-x-4">
-                <img src="./TTTTalkLogoBW.png" alt="TTT Talk" class="h-8 w-auto object-contain">
-                <div>
-                    <p>&copy; TTTTalk.com — All Rights Reserved.</p>
-                    <p class="text-slate-500 mt-0.5">TTT Talk is a specialized VoIP communications service operated by TTT Enterprises LLC.</p>
-                </div>
-            </div>
-            <div class="flex space-x-6">
-                <a href="https://ioconnect.iotran.com/download-applications" target="_blank" class="hover:text-cyan-400 transition-colors">App Downloads</a>
-                <a href="https://support.ttthelpdesk.com/" target="_blank" class="hover:text-cyan-400 transition-colors">Support Desk</a>
-                <a href="https://billing.ttt-enterprises-llc.com/" target="_blank" class="hover:text-cyan-400 transition-colors">Billing</a>
-            </div>
+        <div class="device-row">
+          <div class="device-icon">&#128241;</div>
+          <div>
+            <div class="device-title">Mobile Softphone App</div>
+            <div class="device-sub">iOS &amp; Android calling from your business DID</div>
+          </div>
         </div>
-    </footer>
 
-    <!-- Anti-Bot Script for Phone / SMS Links -->
-    <script>
-        function handleSecurePhone(actionType) {
-            // Base64 Encoded number (+16788272832) to prevent bot scraping
-            const encodedNum = "KzE2Nzg4MjcyODMy"; 
-            const decodedNum = atob(encodedNum);
-            
-            if (actionType === 'call') {
-                window.location.href = "tel:" + decodedNum;
-            } else if (actionType === 'sms') {
-                window.location.href = "sms:" + decodedNum;
-            }
-        }
-    </script>
+        <div class="device-row">
+          <div class="device-icon">&#9742;&#65039;</div>
+          <div>
+            <div class="device-title">VoIP Desk Phones</div>
+            <div class="device-sub">Compatible with Yealink, Polycom, Cisco &amp; more</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF METRICS BANNER -->
+  <section class="proof-section">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <h4>$12.50 / ext / mo</h4>
+        <p>Standard UC + Unlimited US/Canada</p>
+      </div>
+      <div class="proof-item">
+        <h4>Zero Onsite PBX</h4>
+        <p>100% Cloud-Hosted Infrastructure</p>
+      </div>
+      <div class="proof-item">
+        <h4>SMS &amp; MMS Ready</h4>
+        <p>Text From Your Business Number</p>
+      </div>
+      <div class="proof-item">
+        <h4>E911 Compliant</h4>
+        <p>Verified Per-DID Street Routing</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT ACCESS & DOWNLOADS -->
+  <section class="container" id="client-hub">
+    <div class="section-heading">
+      <span class="section-eyebrow">Existing Clients</span>
+      <h2>Client Portals &amp; Softphone Downloads</h2>
+      <p>Log into your voice management dashboard or download desktop and mobile softphone applications for your team.</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Downloads -->
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>TTT Talk Softphones</h3>
+            <span class="portal-pill">Desktop &amp; Mobile</span>
+          </div>
+          <p>Download the official desktop and mobile softphone applications to start making and receiving calls from your computer or smartphone.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://ioconnect.iotran.com/download-applications" target="_blank" rel="noopener" class="btn-outline-dark">
+            Download Applications &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- New Customer Portal -->
+      <div class="card featured">
+        <div>
+          <div class="card-top">
+            <h3>New Customer Portal</h3>
+            <span class="portal-pill">Primary Access</span>
+          </div>
+          <p>Manage extensions, call queues, visual voicemail, auto-attendants, and call routing settings in your primary cloud portal.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://portal1-md1.tksip.com/login.php?state=login&lang=GBR&id=1" target="_blank" rel="noopener" class="btn-cta">
+            Login to Customer Portal &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Legacy Portal -->
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>Legacy Customer Portal</h3>
+            <span class="portal-pill">Legacy PBX</span>
+          </div>
+          <p>Direct portal access for existing clients holding legacy PBX configurations and established system profiles.</p>
+        </div>
+        <div class="card-actions">
+          <a href="http://portal.ttt-enterprises-llc.com/portal/0.io?a=RnFnZTQ2OWo2NWtmWGZoR3dzWDFHQlZrK3ZjTCs3d25XWXV4NWF6MS9pbmVlWjdCZmpsNTFXcytFSkIyRkJsaA%3D%3D" target="_blank" rel="noopener" class="btn-outline-dark">
+            Open Legacy Portal &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT SUPPORT & BILLING HUB -->
+  <section class="container" id="support-hub">
+    <div class="section-heading">
+      <span class="section-eyebrow">Client Support &amp; Billing</span>
+      <h2>Get Assistance or Manage Your Account</h2>
+      <p>Connect with TTT Enterprises LLC engineers by phone, SMS, Microsoft Teams, or Help Desk ticket—or manage invoices in the billing portal.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>Phone Support</h3>
+            <span class="portal-pill">(678) 827-2832</span>
+          </div>
+          <p>Speak directly with a TTT Enterprises LLC technician for immediate telephony troubleshooting or line changes.</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" onclick="handleSecurePhone('call')" class="btn-cta">
+            &#128222; Call Support Desk &rarr;
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>SMS Text Support</h3>
+            <span class="portal-pill">Mobile Text</span>
+          </div>
+          <p>Send a text message directly to our support team from your mobile device for quick status updates or inquiries.</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" onclick="handleSecurePhone('sms')" class="btn-outline-dark">
+            &#128172; Send SMS Message &rarr;
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>Teams Direct Chat</h3>
+            <span class="portal-pill">Microsoft Teams</span>
+          </div>
+          <p>Connect directly with our engineering team through your Microsoft Teams desktop or mobile app.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://teams.microsoft.com/l/chat/0/0?users=TTTEnterprisesLLC@tttenterprisesllc.onmicrosoft.com" target="_blank" rel="noopener" class="btn-outline-dark">
+            Start Teams Chat &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 1.5rem;">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>IT &amp; Voice Help Desk Portal</h3>
+            <span class="portal-pill">support.ttthelpdesk.com</span>
+          </div>
+          <p>Submit new support tickets, track existing requests, or review step-by-step configuration documentation.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://support.ttthelpdesk.com/" target="_blank" rel="noopener" class="btn-cta">
+            Open Help Desk Portal &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <h3>Billing &amp; Account Management</h3>
+            <span class="portal-pill">billing.ttt-enterprises-llc.com</span>
+          </div>
+          <p>View invoices, update payment methods, and manage your active TTT Enterprises LLC service subscriptions.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://billing.ttt-enterprises-llc.com/" target="_blank" rel="noopener" class="btn-outline-dark">
+            Access Billing Portal &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CLOUD / ZERO HARDWARE -->
+  <section class="container" id="why-cloud">
+    <div class="cloud-box">
+      <div>
+        <span class="section-eyebrow">Freedom From Box Hardware</span>
+        <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--primary); margin-bottom: 0.75rem; line-height: 1.2;">
+          No Specialized Equipment. Just Connect &amp; Talk.
+        </h2>
+        <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 1.5rem;">
+          Eliminate heavy phone closets and expensive onsite maintenance contracts. TTT Talk is hosted in the cloud so your team stays connected anywhere.
+        </p>
+
+        <div class="cloud-point">
+          <div class="check-badge">&#10003;</div>
+          <div>
+            <strong style="color: var(--primary); display: block; font-size: 0.96rem;">Office, Home Office &amp; Remote Teams</strong>
+            <span style="color: var(--muted); font-size: 0.89rem;">Keep staff connected across any location and route calls to home offices or mobile apps instantaneously.</span>
+          </div>
+        </div>
+
+        <div class="cloud-point">
+          <div class="check-badge">&#10003;</div>
+          <div>
+            <strong style="color: var(--primary); display: block; font-size: 0.96rem;">US &amp; Non-US Workforce Ready</strong>
+            <span style="color: var(--muted); font-size: 0.89rem;">Support remote staff anywhere in the world—as long as they have reliable internet access, they are connected to your extensions.</span>
+          </div>
+        </div>
+
+        <div class="cloud-point">
+          <div class="check-badge">&#10003;</div>
+          <div>
+            <strong style="color: var(--primary); display: block; font-size: 0.96rem;">Use Existing IP Desk Phones</strong>
+            <span style="color: var(--muted); font-size: 0.89rem;">Prefer physical handsets? TTT Talk works with most standard SIP/VoIP desk phones from Yealink, Polycom, and Cisco.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cloud-callout">
+        <h3>All You Need Is Internet</h3>
+        <p>Whether operating over fiber, cable, Wi-Fi, or cellular data, TTT Talk delivers crisp HD voice with built-in failover routing.</p>
+        <ul>
+          <li>Fast line provisioning with zero onsite PBX hardware</li>
+          <li>Scales cleanly from 2 to 2,000+ extensions</li>
+          <li>Fully configured and supported by TTT Enterprises LLC</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE TELECOM FEATURES & AUDIO DEMO -->
+  <section class="container" id="features">
+    <div class="section-heading">
+      <span class="section-eyebrow">Powered By Talking Platforms / Iotran Engine</span>
+      <h2>Enterprise Features Built For Business Growth</h2>
+      <p>Everything your business needs to handle inbound callers, team collaboration, and outbound SMS from one unified platform.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="card-top"><h3>Auto-Attendants &amp; IVR</h3></div>
+          <p>Professional automated receptionist greeting callers and routing calls to the right department, ring group, or voicemail box.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top"><h3>SMS &amp; MMS Business Texting</h3></div>
+          <p>Send and receive text messages using your primary business phone numbers straight from your desktop or mobile app.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top"><h3>Voicemail-to-Email</h3></div>
+          <p>Never miss an inquiry. Voicemails are delivered with audio attachments and text transcriptions directly to your inbox.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top"><h3>Custom Call Queues</h3></div>
+          <p>Handle high call volumes smoothly with custom hold music, queue announcements, and round-robin agent routing.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top"><h3>CRM Integrations</h3></div>
+          <p>Click-to-dial calling and automatic call activity logging synced with popular business CRM platforms.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top"><h3>Redundant HD Voice</h3></div>
+          <p>Geographically distributed voice data centers provide high availability and clear audio quality.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-Attendant Audio Preview -->
+    <div class="audio-card">
+      <div class="audio-header">
+        <h3>Auto-Attendant Greeting Demo</h3>
+        <span class="portal-pill">Audio Preview</span>
+      </div>
+      <p style="color: var(--muted); font-size: 0.92rem;">Press play below to hear a sample of the professional studio voice greeting TTT Talk can configure for your main business line:</p>
+      <div class="audio-embed-wrap">
+        <iframe class="murf-embed" style="width: 100%; border: none;" height="102" src="https://murf.ai/embeds/index.html?embedId=msxucqwg" allowfullscreen title="Murf Auto-Attendant Audio Demo"></iframe>
+        <script src="https://murf.ai/embeds/widget.js"></script>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENT PRICING & ESTIMATOR HANDOFF -->
+  <section class="container" id="pricing">
+    <div class="section-heading">
+      <span class="section-eyebrow">Flat-Rate Voice Pricing</span>
+      <h2>Simple, Predictable Monthly Rates</h2>
+      <p>Price your exact extension count, local or toll-free numbers, required per-DID E911 service, and optional Caller ID add-ons in our Instant Service Estimator.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 2.25rem;">
+      <div class="card">
+        <div>
+          <span class="portal-pill">Standard UC</span>
+          <div class="price-figure">
+            <span class="price-amount">$12.50</span>
+            <span class="price-unit"> / ext / mo</span>
+          </div>
+          <p>Voice, chat, SMS, desktop &amp; mobile softphone apps, plus unlimited US &amp; Canada calling.</p>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <span class="portal-pill">UC + Call Recording</span>
+          <div class="price-figure">
+            <span class="price-amount">$22.50</span>
+            <span class="price-unit"> / ext / mo</span>
+          </div>
+          <p>Includes all Standard UC features plus automatic cloud call recording for compliance and quality assurance.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="portal-pill">Phone Numbers &amp; E911</span>
+          <div class="price-figure">
+            <span class="price-amount">$2.00+</span>
+            <span class="price-unit"> / DID / mo</span>
+          </div>
+          <p>Local DIDs ($2/mo) or Toll-Free DIDs ($9/mo) + $3 activation, plus required per-DID E911 ($2.50/mo + $8 setup).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <h2>Ready to Price Your TTT Talk Phone System?</h2>
+      <p>Use our Instant Service Estimator to calculate your exact startup and monthly total—all submissions are verified by TTT Enterprises LLC prior to follow-up or line provisioning.</p>
+      <div class="hero-buttons" style="justify-content: center;">
+        <a href="https://ttt-enterprises-llc.com/estimate#voice-services" class="btn-white">
+          Open Instant Service Estimator &rarr;
+        </a>
+        <a href="tel:+16788272832" class="btn-hero-outline">
+          &#128222; Call +1 (678) 827-2832
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 TTTTalk.com — All Rights Reserved. | Operated by <a href="https://ttt-enterprises-llc.com">TTT Enterprises LLC</a> | Forest Park, GA 30297</p>
+    <p style="margin-top: 8px;">
+      <a href="https://ttt-enterprises-llc.com">TTT Enterprises Home</a> &bull;
+      <a href="https://ttt-enterprises-llc.com/estimate#voice-services">Service Estimator</a> &bull;
+      <a href="https://ioconnect.iotran.com/download-applications" target="_blank" rel="noopener">App Downloads</a> &bull;
+      <a href="https://support.ttthelpdesk.com/" target="_blank" rel="noopener">Support Desk</a> &bull;
+      <a href="https://billing.ttt-enterprises-llc.com/" target="_blank" rel="noopener">Billing</a>
+    </p>
+  </footer>
+
+  <!-- Anti-Bot Script for Phone / SMS Links -->
+  <script>
+    function handleSecurePhone(actionType) {
+      // Base64 Encoded number (+16788272832) to prevent bot scraping
+      const encodedNum = "KzE2Nzg4MjcyODMy";
+      const decodedNum = atob(encodedNum);
+
+      if (actionType === 'call') {
+        window.location.href = "tel:" + decodedNum;
+      } else if (actionType === 'sms') {
+        window.location.href = "sms:" + decodedNum;
+      }
+    }
+  </script>
 
 </body>
 </html>
